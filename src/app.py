@@ -122,6 +122,13 @@ def unregister_from_activity(activity_name: str, email: str):
 
     activity = activities[activity_name]
 
+    # trim whitespace from email
+    email = email.strip()
+
+    # return error if email is empty
+    if not email:
+        raise HTTPException(status_code=400, detail="Email cannot be empty")
+
     if email not in activity["participants"]:
         raise HTTPException(status_code=400, detail="Student is not signed up for this activity")
 
