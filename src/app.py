@@ -98,6 +98,13 @@ def signup_for_activity(activity_name: str, email: str):
     # Get the specific activity
     activity = activities[activity_name]
 
+    # trim whitespace from email
+    email = email.strip()
+
+    # return error if email is empty
+    if not email:
+        raise HTTPException(status_code=400, detail="Email cannot be empty")
+
     # Validate student is not already signed up
     if email in activity["participants"]:
         raise HTTPException(status_code=400, detail="AI Student is already signed up for this activity")
